@@ -5,6 +5,7 @@ import {
   CATEGORIES,
   FIELD_CODES,
   USER_SEVERITIES,
+  IT_ISSUE_CATEGORIES,
   FILE_FIELD_CODES,
   LIMITS,
   FORMS,
@@ -77,6 +78,13 @@ export default async function handler(req, res) {
       return res.status(400).json({ error: "Invalid severity", field: "severity" });
     }
     fieldValues[FIELD_CODES.itSeverity] = severity;
+  }
+
+
+  if (isIT) {
+    fieldValues[FIELD_CODES.itCategory] = Object.hasOwn(IT_ISSUE_CATEGORIES, issueType)
+      ? IT_ISSUE_CATEGORIES[issueType]
+      : "Other";
   }
 
   const environment = process.env.AB_ENVIRONMENT === "test" ? "test" : "live";
