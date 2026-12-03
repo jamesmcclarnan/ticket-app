@@ -125,13 +125,34 @@
           <label>Issue type <span class="req">*</span></label>
           <select required data-field="issueType">
             <option value="">Select issue type</option>
-            <option>Software</option>
-            <option>Hardware</option>
-            <option>Network</option>
-            <option>Account / login</option>
-            <option>Other</option>
+            <option>Printer / labels / BarTender</option>
+            <option>PC / laptop / monitor</option>
+            <option>Network / Wi-Fi</option>
+            <option>Desk phone</option>
+            <option>Email / Microsoft 365</option>
+            <option>Door fobs / new starter</option>
+            <option>Pallet robot</option>
+            <option>Agilebase</option>
+            <option>Other software</option>
+            <option>Other / not sure</option>
           </select>
           <span class="error-msg">Please select an issue type.</span>
+        </div>
+                <p class="serious-note" role="note"><span>
+          <strong>Critical:</strong> production, despatch or another key operation has stopped.<br><br>
+          <strong>Major:</strong> I can't do an important part of my job and there's no workaround.<br><br>
+          <strong>Minor:</strong> I can still work, or there's a workaround.<br><br>
+                    <strong style="color:#cb1640;">If production has stopped, go and see IT as well.</strong>
+        </span></p>
+        <div class="field">
+          <label>How serious is it? <span class="req">*</span></label>
+          <select required data-field="severity">
+            <option value="">Select severity</option>
+            <option>Critical</option>
+            <option>Major</option>
+            <option>Minor</option>
+          </select>
+          <span class="error-msg">Please select how serious it is.</span>
         </div>
         <div class="field">
           <label>Details <span class="req">*</span></label>

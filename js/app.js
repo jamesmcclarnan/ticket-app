@@ -70,7 +70,8 @@ function showScreen(id){
       name: document.querySelector('[data-field="name"]').value,
       email: document.querySelector('[data-field="email"]').value,
       dept: document.querySelector('[data-field="dept"]').value,
-      issueType: scope.querySelector('[data-field="issueType"]').value,
+            issueType: scope.querySelector('[data-field="issueType"]').value,
+      severity: isIT ? scope.querySelector('[data-field="severity"]').value : '',
       details: scope.querySelector('[data-field="details"]').value
     };
   }

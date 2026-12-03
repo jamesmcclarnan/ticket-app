@@ -4,6 +4,7 @@ import {
   TABLE_ID,
   CATEGORIES,
   FIELD_CODES,
+  USER_SEVERITIES,
   FILE_FIELD_CODES,
   LIMITS,
   FORMS,
@@ -68,6 +69,15 @@ export default async function handler(req, res) {
     [isIT ? FIELD_CODES.itIssueType : FIELD_CODES.techIssueType]: issueType,
     [isIT ? FIELD_CODES.itDetails : FIELD_CODES.techDetails]: details
   };
+
+    // Optional, IT only. Blank is allowed so an old cached page still works.
+  const severity = isIT ? clean(body.severity, 20) : "";
+  if (severity) {
+    if (!USER_SEVERITIES.includes(severity)) {
+      return res.status(400).json({ error: "Invalid severity", field: "severity" });
+    }
+    fieldValues[FIELD_CODES.itSeverity] = severity;
+  }
 
   const environment = process.env.AB_ENVIRONMENT === "test" ? "test" : "live";
   const baseParams = {
