@@ -1,6 +1,6 @@
 # Lewis Pies Ticket App: Handover
 
-Last updated: 6 November 2026. This is the single source of truth for how the
+Last updated: 7 December 2026. This is the single source of truth for how the
 app is built, where everything lives, and why decisions were made. No secrets
 belong in this file: variable *names* only, never values.
 
@@ -26,7 +26,8 @@ No login. No build step. Plain HTML/CSS/JS plus three Vercel serverless function
 - Technical issue types supplied by the Technical team, live in AB and the form
 - Department options match the old MS Form plus `IT`. Current order in the
   dropdown: Accounts, Bakery, Production, Technical, IT, Maintenance, Despatch,
-  Sales, Other (not alphabetical; left as is on purpose)
+  Sales, Purchasing, Other (not alphabetical; left as is on purpose). Purchasing
+  added 23 Nov 2026 (IT and Technical only; Maintenance has no department field)
 - Duplicate-ticket flag in AB for IT/Technical (see section 6)
 - Custom domain with HTTPS
 - Installable on a phone home screen (icon, manifest)
@@ -35,7 +36,8 @@ No login. No build step. Plain HTML/CSS/JS plus three Vercel serverless function
 - **Forms switch (`ENABLED_FORMS`)**: the server refuses any form that is switched
   off, and the home screen only shows tiles for forms that are on (section 9)
 - A4 poster with QR code. A second version that adds Maintenance was built on
-  4 Nov 2026 (see section 3). Drafted all-staff launch email (IT/Technical only so far)
+  4 Nov 2026 (see section 3). Printed and scan-tested; it worked as expected
+- All-staff launch email sent
 - IT ticket slowness fixed in Agilebase on 5 Nov 2026 (no code change): saves had
   been taking 11 to 49 seconds, causing false errors and a duplicate. See section 15
 
@@ -55,20 +57,16 @@ No login. No build step. Plain HTML/CSS/JS plus three Vercel serverless function
 - Build the new-ticket notification email for the IT and Technical "received"
   workflows with the `agilebase-email-template` skill. It needs James's exact
   Agilebase field names first (the skill forbids curly brackets without them)
-- Send the all-staff launch email. It was drafted in a Claude chat and covers IT,
-  Technical and Maintenance; its text is not saved anywhere else yet, so paste it
-  into the launch folder. An email-sized poster image was also made
-  (`ticket-poster-for-email.png`, a download from that chat)
+- Save a copy of the sent launch email text in the launch folder
 - Confirm the senior maintenance engineer has an AB view of new jobs where Source
   is `Ticket App`, since Severity arrives as Minor by default and is re-graded
   there (section 5)
-- Save the new poster PDF into the launch folder, print it, scan it with 2-3
-  different phones, then put it up
-- Update the all-staff email to mention Maintenance, choose the cut-off date for
-  the old MS Form and fill in `[DATE]`
+- Record here the cut-off date for the old MS Form, if the launch email gave one
 - Run old and new routes side by side for a couple of weeks
 - Then switch the MS Form off (set "Accepting responses" to off) and turn the Power
-  Automate flow **off**. Don't delete either for a few quiet weeks
+  Automate flows **off**: "New IT Form Postto aB" and the old Maintenance route
+  "LIVE New Maintenance Form - Create a task in Planner". Don't delete any of them
+  for a few quiet weeks
 - Test the home-screen install on an iPhone and an Android phone
 - Decide whether the Vercel **Preview** environment should keep the live
   Maintenance key and `ENABLED_FORMS` (see section 7)
@@ -85,9 +83,18 @@ No login. No build step. Plain HTML/CSS/JS plus three Vercel serverless function
   plain-English choices, with Critical never selectable on the form
 - A duplicate flag for Maintenance (like section 6), covering the 45-second timeout
   case where a save succeeded but the browser gave up
-- HR reporting form. Needs decisions first: who sees submissions, whether
-  anonymous reports are allowed. Nothing is wired. It was left out of the page on
-  purpose (a hidden tile would still show in the page source)
+- HR reporting form (V4, planning started 7 Dec 2026). Nothing is wired. It was
+  left out of the page on purpose (a hidden tile would still show in the page
+  source). Decided so far: the HR table will be `d5) Staff ideas`, repurposed,
+  after its data and the data in `g5) Whistleblowing` are exported; g5 is then
+  retired (disabled first, deleted later). Before HR data goes in, d5 needs
+  access tightened to HR only, its workflows and emails stripped, old records
+  cleared and a rename. No AI or other workflow may read HR text; notifications
+  say only that a report was received. Open with HR: report types (including
+  whether whistleblowing needs its own route), anonymity, who sees and is
+  notified, fields, attachments, response time, and whether staff sign in.
+  Planned order: security follow-ups below, HR requirements, data protection
+  review (DPIA), d5 setup, signed-off spec, build behind `ENABLED_FORMS`, pilot
 - Brand alignment of the app's own CSS (section 9)
 - Narrow the Claude Filesystem connector from the whole Mac to `~/ticket-app`
 - Page timeout and wording (not built): raise the page's 45-second wait to about 90
@@ -96,10 +103,11 @@ No login. No build step. Plain HTML/CSS/JS plus three Vercel serverless function
   sending again" if the wait runs out, and show a short reference on the error
   screen. Check Vercel's function max duration first (a call ran 49 seconds without
   being cut off)
-- Security follow-ups: run the wrong-key test and narrow each API key's permissions,
-  move the function region to London, settle the Vercel plan and data protection
-  questions (section 11), add rate limiting, and have a second person read this
-  handover
+- Security follow-ups (do before HR): run the wrong-key test and narrow each API
+  key's permissions, move the function region to London (`lhr1`, also for the stock
+  take app and the ticket escalation service), move to Vercel Pro (in progress
+  from 7 Dec 2026), settle the data protection questions (section 11), add rate
+  limiting, and have a second person read this handover
 
 ## 3. Where everything lives
 
@@ -483,6 +491,8 @@ node --input-type=module -e "for (const f of ['forms','submit-maintenance','subm
 | 4 Nov 2026 | Poster version with Maintenance created |
 | 5 Nov 2026 | Slow IT saves diagnosed and fixed in Agilebase (AI summary workflow no longer runs on record creation). No code change. See section 15 |
 | 6 Nov 2026 | Handover updated with the incident, the security review points and the open items |
+| 23 Nov 2026 | Purchasing added to the Dept options (IT and Technical), commit `87624c0` |
+| 7 Dec 2026 | Handover updated: poster tested and launch email sent, old Power Automate flows to switch off, V4 (HR) decisions and plan |
 
 ## 15. Incident log
 
